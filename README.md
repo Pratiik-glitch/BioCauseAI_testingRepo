@@ -220,6 +220,34 @@ Run these commands from the frontend directory and check the available scripts i
 
 ---
 
+## Run and Test This Repository
+
+This repository holds the Streamlit prototype (`app.py`), tested on Python 3.11.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env             # then add your own keys
+streamlit run app.py
+```
+
+Run the tests with `pytest`. They need no API keys.
+
+### Measured Entity Recognition
+
+`python evaluate_ner.py` scores the entity model used by the app (`en_ner_bc5cdr_md` 0.5.4) on the public BC5CDR test set of 4,797 sentences. A prediction counts only if its exact span and label both match.
+
+| Entity | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Disease | 0.80 | 0.76 | 0.78 |
+| Chemical | 0.88 | 0.86 | 0.87 |
+| Overall | 0.84 | 0.81 | 0.83 |
+
+This measures a pre-trained scispaCy model on the corpus it was built for. It does not measure the knowledge graph, the generated hypotheses, or the LLM Gatekeeper results reported above. Raw counts are in `results/ner_bc5cdr.json`.
+
+---
+
 ## Project Structure
 
 The following is a conceptual structure. Refer to the repository for the actual directory and file names.

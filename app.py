@@ -3,11 +3,11 @@ import pandas as pd
 import streamlit.components.v1 as components
 import os
 import spacy
-import networkx as nx
-from pyvis.network import Network
 from Bio import Entrez
 from google import genai
 from dotenv import load_dotenv
+
+from graph import build_graph, save_graph_html, strongest_edges, summarize_edges
 
 # --- 1. Page Configuration & Environment ---
 st.set_page_config(page_title="BioCause AI", page_icon="🧬", layout="wide")
@@ -65,29 +65,8 @@ def fetch_papers(query, max_results=20):
 
 def build_knowledge_graph(df):
     """Reads abstracts, extracts entities, and builds the 3D map."""
-    G = nx.Graph()
-    
-    for _, row in df.iterrows():
-        doc = nlp(str(row['Abstract']))
-        diseases = {ent.text.lower() for ent in doc.ents if ent.label_ == "DISEASE"}
-        chemicals = {ent.text.lower() for ent in doc.ents if ent.label_ == "CHEMICAL"}
-
-        for d in diseases:
-            G.add_node(d, group="disease", color="#ff4d4d", title="Disease")
-        for c in chemicals:
-            G.add_node(c, group="chemical", color="#4da6ff", title="Chemical/Drug")
-
-        for d in diseases:
-            for c in chemicals:
-                if G.has_edge(d, c):
-                    G[d][c]['weight'] += 1
-                else:
-                    G.add_edge(d, c, weight=1, title="Co-occurs with")
-
-    net = Network(height="600px", width="100%", bgcolor="#222222", font_color="white")
-    net.from_nx(G)
-    net.repulsion(node_distance=150, central_gravity=0.2, spring_length=200)
-    net.save_graph("live_graph.html")
+    G = build_graph(df["Abstract"], nlp)
+    save_graph_html(G, "live_graph.html")
     return G
 
 def explain_network(edges_summary, papers_with_abstracts):
@@ -220,8 +199,7 @@ if not st.session_state.paper_data.empty:
                             G = st.session_state.network_graph
                             df_papers = st.session_state.paper_data
                             
-                            edges = sorted(G.edges(data=True), key=lambda x: x[2].get('weight', 0), reverse=True)[:30]
-                            edges_str = "\n".join([f"- {u} is linked to {v} ({d.get('weight',1)} times)" for u, v, d in edges])
+                            edges_str = summarize_edges(strongest_edges(G))
                             
                             # Pass full abstracts so the LLM can extract real causal chains
                             papers_with_abstracts = "\n\n".join([
