@@ -14,7 +14,6 @@ Entrez.api_key = os.getenv("NCBI_API_KEY")
 # --- Quick Debug Check ---
 print("-" * 30)
 print(f"🛠️  DEBUG - Email loaded: {Entrez.email}")
-print(f"🛠️  DEBUG - API Key loaded: {Entrez.api_key}")
 print("-" * 30)
 
 # Safety check
