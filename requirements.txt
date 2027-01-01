@@ -1,8 +1,12 @@
-streamlit
-pandas
-spacy
-networkx
-pyvis
-biopython
-google-genai
-python-dotenv
+# Tested on Python 3.11. The model is built for spaCy 3.7, which needs NumPy 1.x.
+streamlit==1.69.0
+pandas>=2.2,<3
+numpy>=1.26,<2
+pyarrow<21
+spacy>=3.7.4,<3.8
+networkx>=3.3,<4
+pyvis==0.3.2
+biopython>=1.84,<2
+google-genai>=1,<4
+python-dotenv>=1,<2
+en_ner_bc5cdr_md @ https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz

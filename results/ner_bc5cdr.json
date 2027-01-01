@@ -1,0 +1,30 @@
+{
+  "model": "en_ner_bc5cdr_md 0.5.4",
+  "dataset": "BC5CDR test (IOB)",
+  "sentences": 4797,
+  "matching": "exact span and label",
+  "disease": {
+    "precision": 0.7958,
+    "recall": 0.7602,
+    "f1": 0.7776,
+    "tp": 3363,
+    "fp": 863,
+    "fn": 1061
+  },
+  "chemical": {
+    "precision": 0.884,
+    "recall": 0.8572,
+    "f1": 0.8704,
+    "tp": 4616,
+    "fp": 606,
+    "fn": 769
+  },
+  "overall": {
+    "precision": 0.8445,
+    "recall": 0.8134,
+    "f1": 0.8287,
+    "tp": 7979,
+    "fp": 1469,
+    "fn": 1830
+  }
+}
